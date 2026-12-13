@@ -1,0 +1,26 @@
+name: Register video
+on:
+  issues:
+    types: [opened, labeled, reopened]
+permissions: {}
+concurrency:
+  group: registry-v1
+  queue: max
+jobs:
+  register:
+    if: >-
+      startsWith(github.event.issue.title, '[register]') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'reviewed')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+      - run: python3 -m unittest -v
+      - run: python3 registry.py
+        env:
+          GH_TOKEN: ${{ github.token }}

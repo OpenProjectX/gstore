@@ -1,0 +1,26 @@
+name: Register a video
+description: Request a new comment thread
+title: "[register] "
+body:
+  - type: markdown
+    attributes:
+      value: "Append the exact key to the title, e.g. `[register] imdb:tt0137523`. See [accepted keys](https://github.com/OpenProjectX/gstore/blob/main/SPEC.md)."
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [movie, series, episode, upload, part, release]
+    validations:
+      required: true
+  - type: input
+    id: parent
+    attributes:
+      label: Parent
+      description: Required for episodes and parts only. Use the series or upload key.
+  - type: input
+    id: reference
+    attributes:
+      label: Reference
+      description: Public listing URL for review. Remove tracking parameters and private tokens.
+    validations:
+      required: true
